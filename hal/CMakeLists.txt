@@ -1,0 +1,4 @@
+add_library(yi_display_hal INTERFACE)
+add_library(Yi::DisplayHAL ALIAS yi_display_hal)
+target_include_directories(yi_display_hal INTERFACE include)
+target_compile_features(yi_display_hal INTERFACE cxx_std_20)

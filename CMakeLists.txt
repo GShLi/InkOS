@@ -1,0 +1,15 @@
+cmake_minimum_required(VERSION 3.21)
+project(YiOS LANGUAGES CXX)
+
+set(CMAKE_CXX_EXTENSIONS OFF)
+include(CTest)
+option(YI_BUILD_SIMULATOR "Build the host e-paper scenario runner" ON)
+
+add_subdirectory(hal)
+add_subdirectory(graphics/display)
+if(YI_BUILD_SIMULATOR)
+    add_subdirectory(simulator)
+endif()
+if(BUILD_TESTING)
+    add_subdirectory(tests)
+endif()

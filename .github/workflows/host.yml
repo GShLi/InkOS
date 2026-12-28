@@ -1,0 +1,19 @@
+name: Host checks
+
+on: [push, pull_request]
+
+permissions:
+  contents: read
+
+jobs:
+  host:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 tools/check_docs.py
+      - run: cmake --preset host
+      - run: cmake --build --preset host
+      - run: ctest --preset host
